@@ -1,0 +1,25 @@
+# Exemplo de Dockerfile multi-stage para projetos Django da Escola Huangshan
+# usando a golden image hardenizada.
+#
+# Para projetos que geram PDF com WeasyPrint (ex.: plataforma-eventos), troque
+# a imagem do estágio final para:
+#   ghcr.io/escola-huangshan/golden-image-python:3.12-alpine-weasyprint
+
+FROM ghcr.io/escola-huangshan/golden-image-python:3.12-alpine-builder AS builder
+
+WORKDIR /build
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && \
+    # Remove pip/setuptools/wheel do venv que vai para o runtime (CIS 4.3)
+    rm -rf /opt/venv/bin/pip* /opt/venv/lib/python3.12/site-packages/pip* \
+           /opt/venv/lib/python3.12/site-packages/setuptools* \
+           /opt/venv/lib/python3.12/site-packages/wheel*
+
+FROM ghcr.io/escola-huangshan/golden-image-python:3.12-alpine
+
+COPY --from=builder --chown=huangshan:huangshan /opt/venv /opt/venv
+COPY --chown=huangshan:huangshan . /app
+
+EXPOSE 8000
+
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "--preload", "core.wsgi:application"]

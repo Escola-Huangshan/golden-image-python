@@ -1,0 +1,29 @@
+# Exemplo de configuração de runtime alinhada ao CIS Docker Benchmark v1.9.1 (Seção 5)
+# para os serviços Django que usam a golden-image-python.
+
+services:
+  app:
+    build: .
+    ports:
+      # CIS 5.14: publica apenas na interface de loopback (acesso externo via Cloudflare Tunnel)
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    # CIS 5.4: remove todas as capabilities Linux
+    cap_drop:
+      - ALL
+    # CIS 5.5 / 5.26: impede escalonamento de privilégios
+    security_opt:
+      - no-new-privileges:true
+    # CIS 5.13: sistema de arquivos raiz somente leitura
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    # CIS 5.11 / 5.12: limites de memória e CPU
+    mem_limit: 512m
+    cpus: 1.0
+    # CIS 5.15: política de reinício controlada
+    restart: on-failure:5
+    volumes:
+      # Escrita apenas onde a aplicação realmente precisa persistir arquivos
+      - ./media:/app/media:rw

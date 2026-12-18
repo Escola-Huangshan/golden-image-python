@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# Script de auditoria executa docker CLI localmente com argumentos fixos (lista, sem shell=True).
+"scripts/audit_cis.py" = ["S603", "S607"]

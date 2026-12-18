@@ -1,0 +1,4 @@
+ignored:
+  # Alpine remove patches antigos dos repositórios; fixar versão exata em apk add
+  # quebra os rebuilds semanais de segurança (CIS 4.4).
+  - DL3018

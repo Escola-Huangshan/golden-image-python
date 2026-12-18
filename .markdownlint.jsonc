@@ -1,0 +1,6 @@
+// Regras do markdownlint (markdownlint-cli2). Rodar com: npx markdownlint-cli2
+{
+  "default": true,
+  // Parágrafos e linhas de tabela ficam numa linha só.
+  "MD013": false
+}
