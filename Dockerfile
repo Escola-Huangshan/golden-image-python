@@ -86,7 +86,7 @@ WORKDIR /app
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
     CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen(os.environ.get('HEALTHCHECK_URL', 'http://127.0.0.1:8000/healthz/'), timeout=4)"]
 
-USER huangshan:huangshan
+USER 1000:1000
 
 # =============================================================================
 # Target: weasyprint (estende runtime para geração de PDF com WeasyPrint)
@@ -96,7 +96,7 @@ FROM runtime AS weasyprint
 LABEL org.opencontainers.image.title="Escola Huangshan Golden Image Python (WeasyPrint)" \
       org.opencontainers.image.description="Golden image Python 3.12 Alpine hardenizada com Pango, HarfBuzz e DejaVu para WeasyPrint"
 
-USER root
+USER 0:0
 
 RUN /sbin/apk --no-cache upgrade && \
     /sbin/apk add --no-cache \
@@ -112,7 +112,7 @@ RUN /sbin/apk --no-cache upgrade && \
     (find / -xdev -path /tmp -prune -o -type f -perm -0002 -exec chmod o-w {} + 2>/dev/null || true) && \
     rm -rf /var/cache/apk/* /tmp/*
 
-USER huangshan:huangshan
+USER 1000:1000
 
 # =============================================================================
 # Target: builder (compilação multi-stage — não publicar em produção)
