@@ -86,7 +86,7 @@ jobs:
         run: python3 scripts/audit_cis.py golden-image-python:3.12-alpine-weasyprint --weasyprint
 
       - name: Scan Trivy (runtime — bloqueia CRITICAL/HIGH corrigíveis)
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: golden-image-python:3.12-alpine
           format: table
@@ -95,7 +95,7 @@ jobs:
           exit-code: "1"
 
       - name: Scan Trivy (weasyprint — bloqueia CRITICAL/HIGH corrigíveis)
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: golden-image-python:3.12-alpine-weasyprint
           format: table
@@ -166,7 +166,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Instalar Cosign
-        uses: sigstore/cosign-installer@v4
+        uses: sigstore/cosign-installer@v4.1.4
 
       # CIS Docker 4.11: assinatura keyless (Sigstore/OIDC) da imagem publicada
       - name: Assinar imagem com Cosign
