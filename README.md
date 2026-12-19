@@ -1,6 +1,6 @@
 # golden-image-python
 
-Imagem base Python 3.12 hardenizada sobre **Alpine Linux** para os projetos da **Escola Huangshan** (`site-principal`, `plataforma-eventos`, `plataforma-gamificada` e `site-tecnicas`), publicada no GitHub Container Registry (`ghcr.io/escola-huangshan/golden-image-python`).
+Imagem base Python 3.12 hardenizada sobre **Alpine Linux** para os projetos da **Escola Huangshan**, publicada no GitHub Container Registry (`ghcr.io/escola-huangshan/golden-image-python`).
 
 O hardening segue o **CIS Docker Benchmark v1.9.1** (Seção 4 na imagem e referência da Seção 5 para o `docker-compose.yml`) e os controles de sistema aplicáveis do **CIS Debian Linux 13 Benchmark v1.1.0** (equivalentes em Alpine).
 
